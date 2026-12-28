@@ -268,7 +268,12 @@ jobs:
             git add latest.json
           fi
 
-          git add "${TARGET_DIR}"
+          # gh-pages には配布物だけを add する。main では TARGET_DIR="." になるため、
+          # ディレクトリ指定や除外リストにせず、出すファイルを列挙する。
+          git add \
+            "${TARGET_DIR}/app-release.apk" \
+            "${TARGET_DIR}/app-release.apk.sha256" \
+            "${TARGET_DIR}/app-release-qr.png"
           git commit -m "Update APK ${TAG} (${TARGET_DIR})"
 
           # concurrent push race の軽い retry
